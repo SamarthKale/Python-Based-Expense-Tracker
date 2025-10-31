@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="form-container">
+    <h1>Add New Expense</h1>
+    <form action="{{ url_for('add_expense_route') }}" method="post">
+        <div class="form-group">
+            <label for="date">Date</label>
+            <input type="date" id="date" name="date" required>
+        </div>
+        <div class="form-group">
+            <label for="category">Category</label>
+            <input type="text" id="category" name="category" required>
+        </div>
+        <div class="form-group">
+            <label for="amount">Amount</label>
+            <input type="number" id="amount" name="amount" min="0.01" step="0.01" required>
+        </div>
+        <div class="form-group">
+            <label for="note">Note</label>
+            <input type="text" id="note" name="note">
+        </div>
+        <button type="submit" class="btn">Add Expense</button>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,35 @@
+body {
+    font-family: serif;
+    line-height: 1.4;
+    color: #000;
+}
+
+header, nav, .btn, .chart-container {
+    display: none;
+}
+
+.summary-container h1 {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 2rem;
+}
+
+.printable-summary {
+    display: block;
+}
+
+.expense-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 2rem;
+}
+
+.expense-table th, .expense-table td {
+    border: 1px solid #ccc;
+    padding: 0.5rem;
+    text-align: left;
+}
+
+.expense-table th {
+    background-color: #f2f2f2;
+}

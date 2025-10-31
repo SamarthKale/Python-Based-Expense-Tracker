@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="summary-cards">
+    <div class="card">
+        <h2>Total Spent</h2>
+        <p>₹{{ total_spent|round(2) }}</p>
+    </div>
+    {% for category, total in category_totals.items() %}
+    <div class="card">
+        <h2>{{ emoji_map.get(category, '💰') }} {{ category }}</h2>
+        <p>₹{{ total|round(2) }}</p>
+    </div>
+    {% endfor %}
+</div>
+
+<div class="table-container">
+    <div class="controls-container">
+        <form method="get" action="{{ url_for('index') }}">
+            <div class="form-group">
+                <label for="sort">Sort by</label>
+                <select name="sort" id="sort">
+                    <option value="date" {% if sort == 'date' %}selected{% endif %}>Date</option>
+                    <option value="amount" {% if sort == 'amount' %}selected{% endif %}>Amount</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="sort_order">Order</label>
+                <select name="sort_order" id="sort_order">
+                    <option value="desc" {% if sort_order == 'desc' %}selected{% endif %}>Descending</option>
+                    <option value="asc" {% if sort_order == 'asc' %}selected{% endif %}>Ascending</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="filter_category">Category</label>
+                <select name="filter_category" id="filter_category">
+                    <option value="">All</option>
+                    {% for category in category_totals.keys() %}
+                    <option value="{{ category }}" {% if filter_category == category %}selected{% endif %}>{{ category }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <button type="submit" class="btn">Apply</button>
+        </form>
+    </div>
+    <div class="export-buttons">
+        <a href="{{ url_for('export_data', format='csv') }}" class="btn">Export as CSV</a>
+        <a href="{{ url_for('export_data', format='json') }}" class="btn">Export as JSON</a>
+    </div>
+    <table class="expense-table">
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Category</th>
+                <th>Amount</th>
+                <th>Note</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for expense in expenses %}
+            <tr>
+                <td>{{ expense.date }}</td>
+                <td>{{ emoji_map.get(expense.category, '💰') }} {{ expense.category }}</td>
+                <td>₹{{ expense.amount|round(2) }}</td>
+                <td>{{ expense.note }}</td>
+                <td>
+                    <a href="{{ url_for('edit_expense', id=expense.id) }}" class="btn">Edit</a>
+                    <a href="{{ url_for('delete_expense', id=expense.id) }}" class="btn btn-delete">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
